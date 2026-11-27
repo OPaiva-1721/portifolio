@@ -18,7 +18,15 @@ const BIO_KEYS = ['tagline', 'text', 'stack', 'softSkills'];
 const EDUCATION_KEYS = ['id', 'degree', 'institution', 'period', 'description'];
 const COMMIT_KEYS = ['id', 'hash', 'tag', 'scope', 'roles'];
 const ROLE_KEYS = ['date', 'role', 'additions', 'removals', 'stack'];
-const PROJECT_KEYS = ['id', 'filename', 'name', 'description', 'stack', 'href', 'showInCv'];
+const PROJECT_KEYS = ['id', 'drive', 'name', 'description', 'status', 'year', 'stack', 'href', 'showInCv'];
+
+// Unidades da biblioteca de discos do site. A ordem aqui é a ordem das abas.
+export const DRIVES = [
+  { id: 'recomp', letter: 'A', label: 'Recompilação' },
+  { id: 'ia', letter: 'B', label: 'IA e automação' },
+  { id: 'apps', letter: 'C', label: 'Apps e web' },
+];
+const DRIVE_IDS = DRIVES.map((drive) => drive.id);
 const CONTACT_KEYS = ['name', 'email', 'github', 'whatsapp'];
 
 const HASH_PATTERN = /^[0-9a-f]{7}$/;
@@ -128,9 +136,13 @@ function checkProjects(check, projects) {
     const path = `projects[${index}]`;
     if (!check.shape(project, path, PROJECT_KEYS)) return;
     check.text(project.id, `${path}.id`);
-    check.text(project.filename, `${path}.filename`);
     check.text(project.name, `${path}.name`);
     check.text(project.description, `${path}.description`);
+    check.text(project.status, `${path}.status`);
+    check.text(project.year, `${path}.year`);
+    if (!DRIVE_IDS.includes(project.drive)) {
+      check.fail(`${path}.drive`, `deve ser uma destas unidades: ${DRIVE_IDS.join(', ')}`);
+    }
     check.textList(project.stack, `${path}.stack`);
     if (check.text(project.href, `${path}.href`) && !project.href.startsWith('https://')) {
       check.fail(`${path}.href`, 'deve começar com https://');
@@ -198,5 +210,15 @@ export function emptyCommit() {
 }
 
 export function emptyProject() {
-  return { id: '', filename: '', name: '', description: '', stack: [], href: '', showInCv: true };
+  return {
+    id: '',
+    drive: DRIVES[0].id,
+    name: '',
+    description: '',
+    status: '',
+    year: '',
+    stack: [],
+    href: '',
+    showInCv: true,
+  };
 }

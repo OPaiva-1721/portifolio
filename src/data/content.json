@@ -23,7 +23,7 @@
   "education": [
     {
       "id": "biopark1",
-      "degree": "Analise e desenvolvimento de software",
+      "degree": "Análise e Desenvolvimento de Software",
       "institution": "Faculdade Biopark",
       "period": "2023 — concluído 06/2026 · Toledo, Paraná",
       "description": "Um dos projetos que mais gostei de desenvolver foi o Banco de Questões Donaduzzi, um sistema completo em Flutter e Firebase para gerenciamento de provas, banco de questões, montagem personalizada de avaliações e correção automática, utilizando arquitetura em camadas e padrões como Facade, Repository e Singleton."
@@ -33,7 +33,7 @@
       "degree": "Engenharia de Software",
       "institution": "Faculdade Biopark",
       "period": "2023 — previsão 2027 · Toledo, Paraná",
-      "description": "Um dos projetos que mais gostei de desenvolver foi o Banco de Questões Donaduzzi, um sistema completo em Flutter e Firebase para gerenciamento de provas, banco de questões, montagem personalizada de avaliações e correção automática, utilizando arquitetura em camadas e padrões como Facade, Repository e Singleton."
+      "description": "Graduação em andamento no Biopark, cursada depois da conclusão de Análise e Desenvolvimento de Software."
     }
   ],
   "certifications": [
@@ -50,12 +50,12 @@
       "scope": "inside-sistemas",
       "roles": [
         {
-          "date": "Jul de 2026 — o momento · 2 mês · Toledo, Paraná ",
+          "date": "Jul de 2026 — atual · Toledo, Paraná",
           "role": "Analista de Conteúdo e Automações",
           "additions": [
             "Desenvolvo e implemento soluções de software voltadas à automação de processos, integrando sistemas, APIs e bancos de dados para reduzir atividades manuais, otimizar fluxos e aumentar a eficiência operacional.",
             "Aplico Inteligência Artificial na criação de soluções práticas para o negócio. Como a transformação automática de conteúdos de vídeo em questionários e avaliações, reduzindo significativamente a intervenção manual.",
-            "Atuo na integração e evolução de sistemas existentes, conectando diferentes tecnologias e estruturando soluções que tornam proces- sos mais escaláveis, confiáveis e eficientes."
+            "Atuo na integração e evolução de sistemas existentes, conectando diferentes tecnologias e estruturando soluções que tornam processos mais escaláveis, confiáveis e eficientes."
           ],
           "removals": [],
           "stack": [
@@ -130,15 +130,115 @@
   ],
   "projects": [
     {
-      "id": "barberfoundation",
-      "filename": "barber-foundation.dart",
-      "name": "BarberFoundation",
-      "description": "Desenvolvi uma plataforma de agendamento para barbearias, com aplicativo em Flutter, painel administrativo em React e backend em NestJS seguindo DDD.",
+      "id": "naruto-storm-recomp",
+      "drive": "recomp",
+      "name": "Naruto Storm Recomp",
+      "description": "Port experimental de Naruto: Ultimate Ninja Storm (PS3) para Windows x64 com Direct3D 12, por recompilação estática com ps3recomp. O instalador recompila a cópia do próprio jogador; o repositório guarda só fontes e ferramentas, sem nada do jogo.",
+      "status": "experimental",
+      "year": "2026",
       "stack": [
-        "Flutter",
+        "C++",
+        "Python",
+        "ps3recomp",
+        "Direct3D 12"
+      ],
+      "href": "https://github.com/OPaiva-1721/naruto-storm-recomp",
+      "showInCv": true
+    },
+    {
+      "id": "monster-high-recomp",
+      "drive": "recomp",
+      "name": "Monster High Recomp",
+      "description": "Mesma abordagem aplicada a Monster High: New Ghoul in School (PS3): o executável do jogo vira código nativo para Windows com Direct3D 12. Só fontes e ferramentas; cada um traz a própria cópia do jogo.",
+      "status": "experimental",
+      "year": "2026",
+      "stack": [
+        "C++",
+        "Python",
+        "ps3recomp",
+        "Direct3D 12"
+      ],
+      "href": "https://github.com/OPaiva-1721/monster-high-recomp",
+      "showInCv": false
+    },
+    {
+      "id": "visao",
+      "drive": "ia",
+      "name": "Visão",
+      "description": "Protótipo de detecção de obstáculos na altura da cabeça e do peito, com alerta sonoro, pensado para uma pessoa cega. Usa YOLO26 e estimativa de profundidade monocular, não guarda imagens e deixa claro que não substitui a bengala.",
+      "status": "protótipo",
+      "year": "2026",
+      "stack": [
+        "Python",
+        "YOLO26",
+        "Visão computacional",
+        "Flutter"
+      ],
+      "href": "https://github.com/OPaiva-1721/visao",
+      "showInCv": true
+    },
+    {
+      "id": "claude-code-widget",
+      "drive": "ia",
+      "name": "Claude Code Widget",
+      "description": "Widget para Windows que fica sempre no topo e deixa aprovar permissões, responder perguntas e ver quando o Claude Code terminou, sem trocar de janela. Hooks escrevem uma fila em arquivo que o widget lê. Sem dependências externas.",
+      "status": "funcional",
+      "year": "2026",
+      "stack": [
+        "PowerShell",
+        "WPF",
+        "Pester",
+        "GitHub Actions"
+      ],
+      "href": "https://github.com/OPaiva-1721/claude-code-widget",
+      "showInCv": true
+    },
+    {
+      "id": "price-drop",
+      "drive": "ia",
+      "name": "PRICE DROP",
+      "description": "Criei uma automação para produção de conteúdo afiliado voltada ao TikTok e Instagram, utilizando avatar de IA, geração automática de imagens e vídeos e um funil de monetização integrado ao WhatsApp.",
+      "status": "funcional",
+      "year": "2026",
+      "stack": [
+        "Node.js",
+        "IA Generativa",
+        "Automação",
+        "WhatsApp API"
+      ],
+      "href": "https://github.com/OPaiva-1721/Instabot-v2",
+      "showInCv": false
+    },
+    {
+      "id": "agrovision",
+      "drive": "ia",
+      "name": "AgroVision",
+      "description": "Monitoramento de câmera com YOLO11 que registra pessoas e veículos em SQLite e expõe um painel FastAPI com chat para um agente de IA local (Ollama com Llama 3) consultar os eventos.",
+      "status": "didático",
+      "year": "2026",
+      "stack": [
+        "Python",
+        "YOLO11",
+        "FastAPI",
+        "Ollama",
+        "SQLite"
+      ],
+      "href": "https://github.com/OPaiva-1721/agrovision",
+      "showInCv": false
+    },
+    {
+      "id": "barberfoundation",
+      "drive": "apps",
+      "name": "BarberFoundation",
+      "description": "Plataforma multi-tenant de agendamento para barbearias: API NestJS em DDD com sete contextos (agenda, fidelidade, notificações e outros), painel administrativo em React e app Flutter para o cliente. Lembretes com BullMQ, API no Fly.io e painel na Vercel.",
+      "status": "no ar",
+      "year": "2026",
+      "stack": [
         "NestJS",
+        "Flutter",
         "React",
-        "Supabase",
+        "PostgreSQL",
+        "Redis",
         "Fly.io"
       ],
       "href": "https://github.com/BarberFoundation",
@@ -146,9 +246,11 @@
     },
     {
       "id": "orcamento-v2",
-      "filename": "orcamento-v2.ts",
+      "drive": "apps",
       "name": "Orçamento.V2",
-      "description": "Desenvolvi um SaaS multi-tenant para gestão de orçamentos utilizando monorepo com pnpm/Turborepo e backend em DDD.",
+      "description": "SaaS multi-tenant para gestão de orçamentos, em monorepo com pnpm e Turborepo. Backend NestJS em DDD com Drizzle e PostgreSQL; o orçamento sai em PDF e vai por e-mail.",
+      "status": "funcional",
+      "year": "2026",
       "stack": [
         "NestJS",
         "Drizzle ORM",
@@ -160,17 +262,51 @@
       "showInCv": true
     },
     {
-      "id": "price-drop",
-      "filename": "instabot-v2.py",
-      "name": "PRICE DROP",
-      "description": "Criei uma automação para produção de conteúdo afiliado voltada ao TikTok e Instagram, utilizando avatar de IA, geração automática de imagens e vídeos e um funil de monetização integrado ao WhatsApp.",
+      "id": "dwload",
+      "drive": "apps",
+      "name": "DWLoad",
+      "description": "Recebe o link de um vídeo do YouTube, Instagram, TikTok ou X e devolve MP4 ou MP3. API ASP.NET Core em Clean Architecture processa com yt-dlp e ffmpeg em segundo plano via Hangfire e manda o progresso por SSE.",
+      "status": "funcional",
+      "year": "2026",
       "stack": [
-        "Python",
-        "IA Generativa",
-        "Automação",
-        "WhatsApp API"
+        "C#",
+        ".NET 10",
+        "Hangfire",
+        "PostgreSQL",
+        "TypeScript"
       ],
-      "href": "https://github.com/OPaiva-1721/Instabot-v2",
+      "href": "https://github.com/OPaiva-1721/back-dwload",
+      "showInCv": false
+    },
+    {
+      "id": "create-gabryel",
+      "drive": "apps",
+      "name": "create-gabryel",
+      "description": "CLI publicada no npm que gera projetos NestJS em DDD, React com Vite ou monorepo Turborepo, já com testes e lint configurados.",
+      "status": "publicado",
+      "year": "2026",
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "npm"
+      ],
+      "href": "https://github.com/OPaiva-1721/create-gabryel",
+      "showInCv": false
+    },
+    {
+      "id": "banco-de-questoes",
+      "drive": "apps",
+      "name": "Banco de Questões Donaduzzi",
+      "description": "Sistema de provas em Flutter e Firebase: banco de questões, montagem de provas em PDF e correção automática com OCR e IA, com permissões separadas para professor e coordenação.",
+      "status": "funcional",
+      "year": "2025",
+      "stack": [
+        "Flutter",
+        "Firebase",
+        "ML Kit",
+        "IA Generativa"
+      ],
+      "href": "https://github.com/OPaiva-1721/Banco-de-questoes-Donaduzzi",
       "showInCv": false
     }
   ],
@@ -178,6 +314,6 @@
     "name": "Gabryel Paiva Neves",
     "email": "gabryelpaiva123@gmail.com",
     "github": "OPaiva-1721",
-    "whatsapp": "https://wa.me/554498727549"
+    "whatsapp": "https://wa.me/5544998727549"
   }
 }

@@ -1,4 +1,4 @@
-import { emptyProject } from '../../data/schema.js';
+import { DRIVES, emptyProject } from '../../data/schema.js';
 import Field from '../fields/Field.jsx';
 import ListEditor from '../fields/ListEditor.jsx';
 import StringListEditor from '../fields/StringListEditor.jsx';
@@ -13,7 +13,7 @@ export default function ProjectsSection({ value, onChange }) {
         addLabel="+ adicionar projeto"
         title={(item, index) => item.name || `projeto ${index + 1}`}
       >
-        {(project, update) => (
+        {(project, update, index) => (
           <>
             <Field
               label="Identificador"
@@ -22,17 +22,40 @@ export default function ProjectsSection({ value, onChange }) {
               hint="Único entre os projetos. Não aparece no site."
             />
             <Field label="Nome" value={project.name} onChange={(next) => update({ ...project, name: next })} />
-            <Field
-              label="Arquivo"
-              value={project.filename}
-              onChange={(next) => update({ ...project, filename: next })}
-              hint="O nome de arquivo decorativo do card. ex.: barber-foundation.dart"
-            />
+            <div className="admin-field">
+              <label className="admin-field-label" htmlFor={`drive-${index}`}>
+                Unidade
+              </label>
+              <select
+                id={`drive-${index}`}
+                className="admin-input"
+                value={project.drive}
+                onChange={(event) => update({ ...project, drive: event.target.value })}
+              >
+                {DRIVES.map((drive) => (
+                  <option value={drive.id} key={drive.id}>
+                    Unidade {drive.letter}: {drive.label}
+                  </option>
+                ))}
+              </select>
+              <p className="admin-field-hint">Em qual prateleira da biblioteca o disco aparece.</p>
+            </div>
             <Field
               label="Descrição"
               value={project.description}
               multiline
               onChange={(next) => update({ ...project, description: next })}
+            />
+            <Field
+              label="Status"
+              value={project.status}
+              onChange={(next) => update({ ...project, status: next })}
+              hint="ex.: experimental, protótipo, funcional"
+            />
+            <Field
+              label="Ano"
+              value={project.year}
+              onChange={(next) => update({ ...project, year: next })}
             />
             <StringListEditor
               label="Stack"

@@ -102,6 +102,14 @@ describe('validateContent', () => {
     expect(result.errors.join(' ')).toContain('tamanho');
   });
 
+  it('recusa projeto em unidade desconhecida', () => {
+    const doc = clone();
+    doc.projects[0].drive = 'floppy';
+    const result = validateContent(doc);
+    expect(result.ok).toBe(false);
+    expect(result.errors.join(' ')).toContain('drive');
+  });
+
   it('recusa lista de strings com item vazio', () => {
     const doc = clone();
     doc.certifications = ['Google Cloud Cybersecurity', ''];
@@ -115,8 +123,9 @@ describe('itens novos', () => {
     const novo = emptyProject();
     novo.id = 'novo-projeto';
     novo.name = 'Projeto novo';
-    novo.filename = 'novo.ts';
     novo.description = 'Descrição';
+    novo.status = 'protótipo';
+    novo.year = '2026';
     novo.href = 'https://github.com/OPaiva-1721/novo';
     doc.projects.push(novo);
     expect(validateContent(doc)).toEqual({ ok: true });
