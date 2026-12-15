@@ -1,0 +1,3 @@
+Prints dos projetos em destaque: <id do projeto>.webp (ou .png/.jpg).
+Exemplo: naruto-storm-recomp.webp, barberfoundation.webp, visao.webp, dwload.webp.
+Proporção 4:3 fica melhor. Sem arquivo, o site mostra a placa com o nome.

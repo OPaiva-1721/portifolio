@@ -55,10 +55,10 @@ export function logout() {
   return jsonPost('/api/logout', {});
 }
 
-export function fetchContent() {
-  return call('/api/content');
+export function fetchContent(lang = 'pt') {
+  return call(`/api/content?lang=${encodeURIComponent(lang)}`);
 }
 
-export function publish({ content, sha, message }) {
-  return jsonPost('/api/publish', { content, sha, message });
+export function publish({ content, sha, message, lang = 'pt' }) {
+  return jsonPost('/api/publish', { content, sha, message, lang });
 }

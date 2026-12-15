@@ -2,6 +2,12 @@
 
 const API_BASE = 'https://api.github.com';
 export const CONTENT_PATH = 'src/data/content.json';
+export const CONTENT_PATH_EN = 'src/data/content.en.json';
+export const LANGS = ['pt', 'en'];
+
+export function contentPath(lang = 'pt') {
+  return lang === 'en' ? CONTENT_PATH_EN : CONTENT_PATH;
+}
 
 export class GitHubError extends Error {
   constructor(code, message, status = 0) {
@@ -34,7 +40,7 @@ function headers(token) {
   };
 }
 
-function classify(status) {
+function classify(status, path = CONTENT_PATH) {
   if (status === 401 || status === 403) {
     return new GitHubError(
       'unauthorized',
@@ -50,46 +56,49 @@ function classify(status) {
     );
   }
   if (status === 404) {
-    return new GitHubError('not_configured', `Arquivo ${CONTENT_PATH} não encontrado no repositório`, status);
+    return new GitHubError('not_configured', `Arquivo ${path} não encontrado no repositório`, status);
   }
   return new GitHubError('unavailable', 'O GitHub respondeu com erro. Tente de novo em instantes', status);
 }
 
-async function request(url, options, token) {
+async function request(url, options, token, path) {
   let response;
   try {
     response = await fetch(url, { ...options, headers: headers(token) });
   } catch {
     throw new GitHubError('unavailable', 'Não foi possível falar com o GitHub');
   }
-  if (!response.ok) throw classify(response.status);
+  if (!response.ok) throw classify(response.status, path);
   return response.json();
 }
 
-export async function readContentFile() {
+export async function readContentFile({ lang = 'pt' } = {}) {
   const { token, repo, branch } = config();
-  const url = `${API_BASE}/repos/${repo}/contents/${CONTENT_PATH}?ref=${branch}`;
-  const body = await request(url, { method: 'GET' }, token);
+  const path = contentPath(lang);
+  const url = `${API_BASE}/repos/${repo}/contents/${path}?ref=${branch}`;
+  const body = await request(url, { method: 'GET' }, token, path);
 
   let content;
   try {
     content = JSON.parse(Buffer.from(body.content, 'base64').toString('utf8'));
   } catch {
-    throw new GitHubError('invalid_json', `${CONTENT_PATH} no repositório não é JSON válido`);
+    throw new GitHubError('invalid_json', `${path} no repositório não é JSON válido`);
   }
 
   return { content, sha: body.sha };
 }
 
-export async function writeContentFile({ content, sha, message }) {
+export async function writeContentFile({ content, sha, message, lang = 'pt' }) {
   const { token, repo, branch } = config();
-  const url = `${API_BASE}/repos/${repo}/contents/${CONTENT_PATH}`;
+  const path = contentPath(lang);
+  const url = `${API_BASE}/repos/${repo}/contents/${path}`;
   const encoded = Buffer.from(`${JSON.stringify(content, null, 2)}\n`, 'utf8').toString('base64');
 
   const body = await request(
     url,
     { method: 'PUT', body: JSON.stringify({ message, content: encoded, sha, branch }) },
     token,
+    path,
   );
 
   return { commitSha: body.commit.sha, commitUrl: body.commit.html_url };

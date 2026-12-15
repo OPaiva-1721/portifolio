@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { repoFromHref } from './util.js';
+import { repoFromHref } from './repo.js';
 
 const CACHE_PREFIX = 'paiva-1721:repo:';
 

@@ -4,9 +4,10 @@ export function changedSections(base, draft) {
   return SECTION_KEYS.filter((key) => JSON.stringify(base?.[key]) !== JSON.stringify(draft?.[key]));
 }
 
-export function commitMessage(sections) {
-  if (sections.length === 0) return 'content: atualiza o conteúdo do site';
-  return `content: atualiza ${sections.map((key) => SECTION_LABELS[key]).join(', ')}`;
+export function commitMessage(sections, lang = 'pt') {
+  const tag = lang === 'en' ? 'content(en)' : 'content';
+  if (sections.length === 0) return `${tag}: atualiza o conteúdo do site`;
+  return `${tag}: atualiza ${sections.map((key) => SECTION_LABELS[key]).join(', ')}`;
 }
 
 // Diff por linha via maior subsequência comum. As seções têm algumas centenas de

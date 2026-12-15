@@ -20,8 +20,9 @@ export default function AdminApp() {
   const [loginError, setLoginError] = useState(null);
   const [busy, setBusy] = useState(false);
   const [loadError, setLoadError] = useState(null);
+  const [lang, setLang] = useState('pt');
   const [server, setServer] = useState(null);
-  const { draft, setSection, changed, discard } = useDraft(server);
+  const { draft, setSection, changed, discard } = useDraft(server, lang);
   const [active, setActive] = useState('bio');
   const [reviewing, setReviewing] = useState(false);
   const [publishing, setPublishing] = useState(false);
@@ -33,7 +34,7 @@ export default function AdminApp() {
 
   const load = useCallback(async () => {
     try {
-      const { content, sha } = await fetchContent();
+      const { content, sha } = await fetchContent(lang);
       const validation = validateContent(content);
       if (!validation.ok) {
         setLoadError(
@@ -53,7 +54,7 @@ export default function AdminApp() {
       setLoadError(error.message);
       setStatus('authenticated');
     }
-  }, []);
+  }, [lang]);
 
   useEffect(() => {
     // Busca o status da sessão ao montar. Padrão de "fetch on mount" via
@@ -98,7 +99,8 @@ export default function AdminApp() {
       const result = await publish({
         content: draft,
         sha: server.sha,
-        message: commitMessage(changed),
+        message: commitMessage(changed, lang),
+        lang,
       });
       setPublishResult(result);
       setReviewing(false);
@@ -187,6 +189,32 @@ export default function AdminApp() {
     <div className="admin">
       <header className="admin-header">
         <span className="mono admin-brand">~/admin</span>
+        <div className="admin-lang" role="group" aria-label="Idioma do conteúdo">
+          {[
+            ['pt', 'português'],
+            ['en', 'inglês'],
+          ].map(([code, label]) => (
+            <button
+              key={code}
+              type="button"
+              className={`admin-button ${lang === code ? 'is-active' : ''}`}
+              aria-pressed={lang === code}
+              disabled={lang === code}
+              onClick={() => {
+                if (
+                  changed.length > 0 &&
+                  !window.confirm('Seu rascunho deste idioma fica salvo neste navegador. Trocar de idioma?')
+                ) {
+                  return;
+                }
+                setServer(null);
+                setLang(code);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         <button className="admin-button" type="button" onClick={discard} disabled={changed.length === 0}>
           descartar
         </button>
@@ -226,7 +254,7 @@ export default function AdminApp() {
         <div className="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="review-title">
           <div className="admin-modal admin-modal-wide">
             <h2 className="mono admin-modal-title" id="review-title">
-              {commitMessage(changed)}
+              {commitMessage(changed, lang)}
             </h2>
             <DiffView base={server.content} draft={draft} sections={changed} />
             <div className="admin-modal-actions">

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import ConsoleSite from './console/ConsoleSite.jsx';
-import Curriculo from './components/Curriculo.jsx';
+import Site from './site/Site.jsx';
+import Curriculo from './site/Curriculo.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
@@ -41,5 +41,5 @@ export default function App() {
     );
   }
 
-  return <ConsoleSite />;
+  return <Site />;
 }

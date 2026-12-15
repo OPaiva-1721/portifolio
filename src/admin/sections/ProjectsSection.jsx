@@ -68,6 +68,25 @@ export default function ProjectsSection({ value, onChange }) {
               onChange={(next) => update({ ...project, href: next })}
               hint="Precisa começar com https://"
             />
+            <Field
+              label="Site no ar"
+              value={project.demo}
+              onChange={(next) => update({ ...project, demo: next })}
+              hint="Opcional. Se preencher, precisa começar com https://"
+            />
+            <label className="admin-checkbox">
+              <input
+                type="checkbox"
+                checked={project.featured}
+                onChange={(event) => update({ ...project, featured: event.target.checked })}
+              />
+              aparece em &quot;Projetos em destaque&quot;
+            </label>
+            <StringListEditor
+              label="O que fiz (só aparece nos destaques)"
+              items={project.highlights}
+              onChange={(next) => update({ ...project, highlights: next })}
+            />
             <label className="admin-checkbox">
               <input
                 type="checkbox"
