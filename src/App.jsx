@@ -4,6 +4,9 @@ import Curriculo from './site/Curriculo.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
+const Blog = lazy(() => import('./blog/Blog.jsx'));
+
+const isBlog = /^(\/en)?\/blog(\/|$)/.test(window.location.pathname);
 
 function routeFromHash() {
   const { hash } = window.location;
@@ -20,6 +23,14 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  if (isBlog) {
+    return (
+      <Suspense fallback={null}>
+        <Blog path={window.location.pathname} />
+      </Suspense>
+    );
+  }
 
   if (route === 'cv') {
     return <Curriculo />;

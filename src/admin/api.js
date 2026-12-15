@@ -62,3 +62,11 @@ export function fetchContent(lang = 'pt') {
 export function publish({ content, sha, message, lang = 'pt' }) {
   return jsonPost('/api/publish', { content, sha, message, lang });
 }
+
+export function fetchPosts(lang = 'pt') {
+  return call(`/api/posts?lang=${encodeURIComponent(lang)}`);
+}
+
+export function changePost({ action, lang, sha, post }) {
+  return jsonPost('/api/posts', { action, lang, sha, post });
+}

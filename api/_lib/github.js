@@ -1,5 +1,7 @@
 // Único ponto do sistema que fala com o GitHub. O token vive aqui e não sai daqui.
 
+import { POSTS_DIR, parsePost, postFileName, readFileName, sortPosts } from '../../src/blog/post.js';
+
 const API_BASE = 'https://api.github.com';
 export const CONTENT_PATH = 'src/data/content.json';
 export const CONTENT_PATH_EN = 'src/data/content.en.json';
@@ -102,4 +104,57 @@ export async function writeContentFile({ content, sha, message, lang = 'pt' }) {
   );
 
   return { commitSha: body.commit.sha, commitUrl: body.commit.html_url };
+}
+
+// ---------- posts do blog ----------
+
+export async function listPosts({ lang = 'pt' } = {}) {
+  const { token, repo, branch } = config();
+  const url = (path) => `${API_BASE}/repos/${repo}/contents/${path}?ref=${branch}`;
+
+  let files;
+  try {
+    files = await request(url(POSTS_DIR), { method: 'GET' }, token, POSTS_DIR);
+  } catch (error) {
+    if (error.status === 404) return []; // ainda não há nenhum post
+    throw error;
+  }
+
+  const wanted = files
+    .map((file) => ({ path: file.path, info: readFileName(file.name) }))
+    .filter(({ info }) => info?.lang === lang);
+
+  const posts = await Promise.all(
+    wanted.map(async ({ path, info }) => {
+      const body = await request(url(path), { method: 'GET' }, token, path);
+      try {
+        return { ...parsePost(info.slug, Buffer.from(body.content, 'base64').toString('utf8')), sha: body.sha };
+      } catch (error) {
+        throw new GitHubError('invalid_post', error.message);
+      }
+    }),
+  );
+  return sortPosts(posts);
+}
+
+async function changePost(method, { slug, lang, sha, message, raw }) {
+  const { token, repo, branch } = config();
+  const path = `${POSTS_DIR}/${postFileName(slug, lang)}`;
+  const payload = { message, sha, branch };
+  if (raw !== undefined) payload.content = Buffer.from(raw, 'utf8').toString('base64');
+  const body = await request(
+    `${API_BASE}/repos/${repo}/contents/${path}`,
+    { method, body: JSON.stringify(payload) },
+    token,
+    path,
+  );
+  return { commitSha: body.commit.sha, commitUrl: body.commit.html_url };
+}
+
+export function writePost(args) {
+  return changePost('PUT', args);
+}
+
+export function removePost({ slug, lang, sha, message }) {
+  return changePost('DELETE', { slug, lang, sha, message });
 }

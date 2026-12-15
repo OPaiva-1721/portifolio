@@ -1,0 +1,271 @@
+/* Blog: o mesmo mar, quase parado, porque aqui o texto manda.
+   Fica dentro de .blog, que também é .site e herda cores e fontes. */
+
+.blog .sea {
+  opacity: 0.38;
+}
+
+.blog .blog-bar {
+  padding-block: calc(1.4rem + env(safe-area-inset-top, 0px)) 0;
+  font-weight: 700;
+}
+
+.blog main {
+  padding-block: clamp(2.5rem, 8vh, 5rem) clamp(4rem, 12vh, 7rem);
+}
+
+.blog .blog-lede {
+  margin: 1.2rem 0 0;
+  max-width: 40ch;
+  color: var(--nevoa);
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  line-height: 1.6;
+}
+
+.blog .post-when {
+  margin: 1.4rem 0 0;
+  color: var(--claro);
+  font-size: 0.92rem;
+}
+
+.blog .blog-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* ---------- lista ---------- */
+.blog .entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  margin-top: clamp(1.5rem, 5vh, 3rem);
+}
+
+.blog .entry-title {
+  margin: 0;
+  font: 700 clamp(1.7rem, 3.4vw, 2.7rem) / 1.2 var(--f-texto);
+  text-wrap: balance;
+}
+
+.blog .entry-title a {
+  color: var(--espuma);
+}
+
+/* o post inteiro é clicável, sem repetir link pra quem usa leitor de tela */
+.blog .entry-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.blog .entry:hover .entry-title a {
+  color: var(--claro);
+}
+
+.blog .entry-summary {
+  margin: 1rem 0 0;
+  max-width: 44ch;
+  color: var(--nevoa);
+  font-size: 1.1rem;
+}
+
+/* ---------- post ---------- */
+.blog .post-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: center;
+}
+
+.blog .post-title {
+  margin: 0;
+  font: 400 clamp(2.5rem, 6vw, 4.7rem) / 1.12 var(--f-titulo);
+  text-wrap: balance;
+}
+
+.blog .post-summary {
+  margin: 1.4rem 0 0;
+  max-width: 38ch;
+  color: var(--nevoa);
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  line-height: 1.6;
+}
+
+.blog .prose,
+.blog .post-end {
+  width: 100%;
+  max-width: calc(36rem + 40px);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.blog .prose {
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+  font-size: 1.13rem;
+  line-height: 1.9;
+}
+
+.blog .prose p,
+.blog .prose ul,
+.blog .prose ol,
+.blog .prose blockquote {
+  margin: 0 0 1.5rem;
+  text-wrap: pretty;
+}
+
+.blog .prose h2 {
+  margin: 3.6rem 0 1rem;
+  font: 700 clamp(1.5rem, 2.6vw, 1.95rem) / 1.3 var(--f-texto);
+  text-wrap: balance;
+}
+
+.blog .prose h3 {
+  margin: 2.4rem 0 0.7rem;
+  font: 700 1.25rem/1.4 var(--f-texto);
+}
+
+.blog .prose ul,
+.blog .prose ol {
+  padding-left: 1.3rem;
+}
+
+.blog .prose li + li {
+  margin-top: 0.4rem;
+}
+
+.blog .prose li::marker {
+  color: var(--claro);
+}
+
+.blog .prose blockquote {
+  padding-left: 1.3rem;
+  border-left: 2px solid var(--mar);
+  color: var(--nevoa);
+}
+
+.blog .prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.blog .prose :not(pre) > code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.86em;
+  color: var(--claro);
+}
+
+.blog .prose pre {
+  margin: 0.4rem 0 2rem;
+  padding: 1.1rem 1.3rem;
+  overflow-x: auto;
+  background: #061024;
+  font: 400 0.9rem/1.75 'JetBrains Mono', monospace;
+  color: #dbe7f6;
+}
+
+.blog .prose pre:focus-visible {
+  outline: 2px solid var(--claro);
+}
+
+.blog .c-note {
+  color: #8ba4c4;
+}
+
+.blog .c-word {
+  color: var(--claro);
+}
+
+.blog .c-num,
+.blog .c-text {
+  color: #f2d9a0;
+}
+
+/* peça do relógio */
+.blog .clock {
+  margin: 2.4rem 0 2.6rem;
+}
+
+.blog .clock svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.blog .clock path {
+  fill: none;
+  stroke: var(--mar);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.blog .clock.is-on path {
+  stroke: var(--espuma);
+}
+
+.blog .clock-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+}
+
+.blog .clock button {
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border: 1px solid var(--claro);
+  border-radius: 999px;
+  background: none;
+  color: var(--espuma);
+  font: 700 1rem var(--f-texto);
+  cursor: pointer;
+}
+
+.blog .clock button:hover {
+  background: rgba(142, 197, 234, 0.14);
+}
+
+.blog .clock-frame {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog .clock figcaption {
+  margin-top: 0.7rem;
+  color: var(--nevoa);
+  font-size: 0.95rem;
+}
+
+.blog .post-end {
+  margin-top: clamp(3rem, 9vh, 5rem);
+  font-weight: 700;
+}
+
+.blog .post-end p {
+  margin: 0 0 0.4rem;
+  color: var(--nevoa);
+  font-weight: 400;
+}
+
+/* post sem desenho: o texto ocupa a largura toda */
+.blog .entry:not(:has(.scene)),
+.blog .post-head:not(:has(.scene)) {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 860px) {
+  .blog .entry,
+  .blog .post-head {
+    grid-template-columns: 1fr;
+  }
+
+  .blog .scene {
+    max-width: 340px;
+  }
+}

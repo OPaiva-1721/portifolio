@@ -16,6 +16,10 @@ function write(key, value) {
   }
 }
 
+export function saveLang(lang) {
+  write('lang', lang);
+}
+
 // Idioma: escolha salva > idioma do navegador (pt-* fica em português, resto em inglês).
 export function useLang() {
   const [lang, setLang] = useState(() => {
@@ -31,7 +35,7 @@ export function useLang() {
   const toggle = useCallback(() => {
     setLang((current) => {
       const next = current === 'pt' ? 'en' : 'pt';
-      write('lang', next);
+      saveLang(next);
       return next;
     });
   }, []);
