@@ -10,6 +10,7 @@ import ContactSection from './sections/ContactSection.jsx';
 import ProjectsSection from './sections/ProjectsSection.jsx';
 import DiffView from './DiffView.jsx';
 import PublishBar from './PublishBar.jsx';
+import PostsPanel from './PostsPanel.jsx';
 import ReauthDialog from './ReauthDialog.jsx';
 import { commitMessage } from './diff.js';
 import { SECTION_KEYS, SECTION_LABELS, validateContent } from '../data/schema.js';
@@ -63,6 +64,8 @@ export default function AdminApp() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
   }, [load]);
+
+  const handleAnonymous = useCallback(() => setStatus('anonymous'), []);
 
   async function handleLogin(password) {
     setBusy(true);
@@ -236,9 +239,17 @@ export default function AdminApp() {
               {changed.includes(key) ? <span className="admin-nav-dot" title="modificado" /> : null}
             </button>
           ))}
+          <button
+            type="button"
+            className={`admin-nav-item mono ${active === 'posts' ? 'is-active' : ''}`}
+            aria-current={active === 'posts' ? 'true' : undefined}
+            onClick={() => setActive('posts')}
+          >
+            ~/posts
+          </button>
         </nav>
         <main className="admin-main">
-          {loadError ? (
+          {loadError && active !== 'posts' ? (
             <div className="admin-error" role="alert">
               <p>{loadError}</p>
               <button className="admin-button" type="button" onClick={load}>
@@ -246,7 +257,9 @@ export default function AdminApp() {
               </button>
             </div>
           ) : null}
-          {draft === null ? <p className="mono dim">carregando conteúdo…</p> : renderSection()}
+          {active === 'posts' ? <PostsPanel key={lang} lang={lang} onAnonymous={handleAnonymous} /> : null}
+          {active !== 'posts' && draft === null ? <p className="mono dim">carregando conteúdo…</p> : null}
+          {active !== 'posts' && draft !== null ? renderSection() : null}
         </main>
       </div>
 

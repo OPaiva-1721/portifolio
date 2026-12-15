@@ -464,3 +464,95 @@
   border-color: currentColor;
   font-weight: 600;
 }
+
+/* ---------- POSTS ---------- */
+.admin-posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.admin-posts li {
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-posts button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  width: 100%;
+  padding: 14px 4px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: 500 1rem var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-posts button:hover {
+  color: var(--mint);
+}
+
+.admin-post-note {
+  font-size: 0.85rem;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.admin-post-result {
+  margin: 0;
+  color: var(--mint);
+}
+
+.admin-post-result a {
+  text-decoration: underline;
+}
+
+.admin-post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-post-actions .admin-button-primary {
+  margin-left: auto;
+}
+
+.admin-post-body .admin-textarea {
+  min-height: 60vh;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.admin-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  overflow-y: auto;
+  background: #0a1730;
+}
+
+.admin-preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+/* a página de trás não rola junto com a prévia */
+html:has(.admin-preview) {
+  overflow: hidden;
+}
+
+.admin-main {
+  width: 100%;
+}
+
+.admin-input[type='date'] {
+  color-scheme: dark;
+}

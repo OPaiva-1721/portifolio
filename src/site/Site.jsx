@@ -1,5 +1,6 @@
 import { createContext, Fragment, useContext, useEffect, useRef } from 'react';
 import { contentByLang } from '../data/content.js';
+import { postPath } from '../blog/post.js';
 import ErrorBoundary from '../components/ErrorBoundary.jsx';
 import Scene from './Scene.jsx';
 import Sea from './Sea.jsx';
@@ -159,6 +160,11 @@ export default function Site() {
               <li>
                 <a className="u" href="/#cv">
                   {t.links.cv}
+                </a>
+              </li>
+              <li>
+                <a className="u" href={postPath(lang)}>
+                  {t.links.blog}
                 </a>
               </li>
               <li>
