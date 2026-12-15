@@ -1,4 +1,4 @@
-import { writeContentFile } from './_lib/github.js';
+import { LANGS, writeContentFile } from './_lib/github.js';
 import { isJsonRequest, methodNotAllowed, requireSession, sendJson } from './_lib/http.js';
 import { validateContent } from '../src/data/schema.js';
 
@@ -11,7 +11,11 @@ export default async function handler(req, res) {
   }
   if (!requireSession(req, res)) return undefined;
 
-  const { content, sha, message } = req.body ?? {};
+  const { content, sha, message, lang = 'pt' } = req.body ?? {};
+
+  if (!LANGS.includes(lang)) {
+    return sendJson(res, 400, { error: 'invalid_request', message: 'Idioma inválido.' });
+  }
 
   if (typeof sha !== 'string' || sha === '') {
     return sendJson(res, 400, {
@@ -37,7 +41,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { commitSha, commitUrl } = await writeContentFile({ content, sha, message });
+    const { commitSha, commitUrl } = await writeContentFile({ content, sha, message, lang });
     return sendJson(res, 200, { commitSha, commitUrl });
   } catch (error) {
     console.error('publish:', error.code, error.message);

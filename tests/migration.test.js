@@ -1,7 +1,7 @@
 // tests/migration.test.js
 import { describe, it, expect } from 'vitest';
-import { bio, education, certifications, commits, projects, contact } from '../src/data/content.js';
-import { DRIVES } from '../src/data/schema.js';
+import { bio, education, certifications, commits, projects, contact, contentByLang } from '../src/data/content.js';
+import { DRIVES, validateContent } from '../src/data/schema.js';
 
 describe('conteúdo do portfólio', () => {
   it('mantém a bio', () => {
@@ -42,6 +42,21 @@ describe('conteúdo do portfólio', () => {
     expect(byId['barberfoundation'].showInCv).toBe(true);
     expect(byId['orcamento-v2'].showInCv).toBe(true);
     expect(byId['price-drop'].showInCv).toBe(false);
+  });
+
+  it('tem versão em inglês válida e com a mesma estrutura', () => {
+    const en = contentByLang.en;
+    expect(validateContent(en)).toEqual({ ok: true });
+    expect(en.projects.map((p) => p.id)).toEqual(projects.map((p) => p.id));
+    expect(en.commits.map((c) => c.id)).toEqual(commits.map((c) => c.id));
+    expect(en.projects.map((p) => p.featured)).toEqual(projects.map((p) => p.featured));
+    expect(en.contact).toEqual(contact);
+  });
+
+  it('destaca projetos com o que foi feito', () => {
+    const featured = projects.filter((p) => p.featured);
+    expect(featured.map((p) => p.id)).toEqual(['naruto-storm-recomp', 'barberfoundation', 'visao', 'dwload']);
+    featured.forEach((p) => expect(p.highlights.length).toBeGreaterThan(0));
   });
 
   it('usa o WhatsApp com o nono dígito', () => {

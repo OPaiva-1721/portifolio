@@ -32,6 +32,12 @@ export default function CommitsSection({ value, onChange }) {
               hint="O nome que aparece depois do hash. ex.: inside-sistemas"
             />
             <Field
+              label="Empresa"
+              value={commit.company}
+              onChange={(next) => updateCommit({ ...commit, company: next })}
+              hint="Nome da empresa como aparece no site. ex.: Inside Sistemas"
+            />
+            <Field
               label="Etiqueta"
               value={commit.tag ?? ''}
               onChange={(next) => updateCommit({ ...commit, tag: next.trim() === '' ? null : next })}

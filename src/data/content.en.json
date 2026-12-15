@@ -1,0 +1,376 @@
+{
+  "bio": {
+    "tagline": "Software developer focused on automation. I turn manual processes into workflows that run on their own.",
+    "text": "I study Software Engineering at Biopark and build automations for a living. I'm dedicated, proactive and driven by hard problems. I have experience in automation, technical support, software development and content creation. I'm largely self-taught, I work well in a team, and I lean on logical reasoning to design solutions and streamline processes.",
+    "stack": [
+      "TypeScript",
+      "React",
+      "NestJS",
+      "Flutter",
+      "Node.js",
+      "Python",
+      "PostgreSQL",
+      "Docker",
+      "Drizzle ORM"
+    ],
+    "softSkills": [
+      "Logical reasoning",
+      "Assertive communication",
+      "Proactivity",
+      "Responsibility"
+    ]
+  },
+  "education": [
+    {
+      "id": "biopark1",
+      "degree": "Software Analysis and Development",
+      "institution": "Biopark College",
+      "period": "2023 to 06/2026, completed · Toledo, Paraná",
+      "description": "One of my favorite projects there was Banco de Questões Donaduzzi, a Flutter and Firebase system for managing exams and a question bank, assembling custom tests and grading them automatically, built with a layered architecture and patterns such as Facade, Repository and Singleton."
+    },
+    {
+      "id": "biopark",
+      "degree": "Software Engineering",
+      "institution": "Biopark College",
+      "period": "2023 to 2027, expected · Toledo, Paraná",
+      "description": "Degree in progress at Biopark, started after completing Software Analysis and Development."
+    }
+  ],
+  "certifications": [
+    "Google Cloud Cybersecurity",
+    "Google Cloud Generative AI",
+    "Advanced English",
+    "Microsoft Office"
+  ],
+  "commits": [
+    {
+      "id": "inside-sistemas",
+      "hash": "a1f3c9d",
+      "tag": "Current",
+      "scope": "inside-sistemas",
+      "company": "Inside Sistemas",
+      "roles": [
+        {
+          "date": "Jul 2026 to present · Toledo, Paraná",
+          "role": "Content and Automation Analyst",
+          "additions": [
+            "I design and ship software that automates business processes, integrating systems, APIs and databases to cut manual work, streamline workflows and raise operational efficiency.",
+            "I apply AI to practical business problems, such as automatically turning video content into quizzes and assessments, which sharply reduced manual work.",
+            "I integrate and evolve existing systems, connecting different technologies and structuring solutions that make processes more scalable, reliable and efficient."
+          ],
+          "removals": [],
+          "stack": [
+            "n8n",
+            "Process automation",
+            "SQL Server",
+            "Python",
+            "TTS",
+            "Node.js"
+          ]
+        },
+        {
+          "date": "Feb 2026 to Jun 2026 · 5 months · Toledo, Paraná · Internship",
+          "role": "Intern",
+          "additions": [
+            "Wrote technical documentation for the ERP Service and EuGestor systems",
+            "Wrote and formatted articles for the company's knowledge base"
+          ],
+          "removals": [],
+          "stack": [
+            "ERP Service",
+            "EuGestor",
+            "Technical writing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c.vale",
+      "hash": "e7b2001",
+      "tag": null,
+      "scope": "c.vale",
+      "company": "C.Vale",
+      "roles": [
+        {
+          "date": "Sep 2024 to Jan 2026 · 1 year 5 months · Palotina, Paraná",
+          "role": "IT Apprentice",
+          "additions": [
+            "Maintained computers and provided technical support to several departments",
+            "Applied good practices and new tools to improve processes and IT infrastructure"
+          ],
+          "removals": [],
+          "stack": [
+            "Technical support",
+            "Hardware maintenance",
+            "IT infrastructure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Iriedi",
+      "hash": "4d8f61a",
+      "tag": null,
+      "scope": "i.riedi",
+      "company": "I.Riedi",
+      "roles": [
+        {
+          "date": "May 2022 to Apr 2024 · 2 years · Palotina, Paraná",
+          "role": "Administrative Assistant (Apprentice)",
+          "additions": [
+            "Served customers and helped organize and check inventory",
+            "Filled in spreadsheets and filed documents as part of administrative routines"
+          ],
+          "removals": [],
+          "stack": [
+            "Excel",
+            "Customer service",
+            "Inventory management"
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "naruto-storm-recomp",
+      "drive": "recomp",
+      "name": "Naruto Storm Recomp",
+      "description": "Experimental port of Naruto: Ultimate Ninja Storm (PS3) to Windows x64 with Direct3D 12 through static recompilation with ps3recomp. The installer recompiles the player's own copy; the repository holds only sources and tools, nothing from the game.",
+      "status": "experimental",
+      "year": "2026",
+      "stack": [
+        "C++",
+        "Python",
+        "ps3recomp",
+        "Direct3D 12"
+      ],
+      "href": "https://github.com/OPaiva-1721/naruto-storm-recomp",
+      "demo": "",
+      "featured": true,
+      "highlights": [
+        "Recompiles the game's executable to C++ with ps3recomp and builds a native Windows x64 binary on Direct3D 12.",
+        "Setup 0.1.0 with SHA-256 verification and an SDK pinned in sdk.lock.json, so the build comes out the same on any machine.",
+        "Verified on one machine: clean install, launch, update and save reload. Audio, physical controllers and a full playthrough are still pending.",
+        "I applied the same approach to Monster High: New Ghoul in School, another PS3 game."
+      ],
+      "showInCv": true
+    },
+    {
+      "id": "barberfoundation",
+      "drive": "apps",
+      "name": "BarberFoundation",
+      "description": "Multi-tenant booking platform for barbershops: a NestJS API built with DDD across seven bounded contexts (scheduling, loyalty, notifications and more), a React admin panel and a Flutter app for customers. Reminders run on BullMQ; the API is on Fly.io and the panel on Vercel.",
+      "status": "live",
+      "year": "2026",
+      "stack": [
+        "NestJS",
+        "Flutter",
+        "React",
+        "PostgreSQL",
+        "Redis",
+        "Fly.io"
+      ],
+      "href": "https://github.com/BarberFoundation",
+      "demo": "https://baber-plataform-web-seven.vercel.app",
+      "featured": true,
+      "highlights": [
+        "NestJS 11 API with DDD and seven contexts: identity, catalog, team, scheduling, loyalty, notifications and reporting.",
+        "Real multi-tenancy: every query filters by tenant_id.",
+        "Appointment reminders through internal events and BullMQ queues on Redis.",
+        "Flutter customer app with bloc, go_router and OTP or Google sign-in, tested with bloc_test and mocktail.",
+        "545 commits across the API, the admin panel and the app."
+      ],
+      "showInCv": true
+    },
+    {
+      "id": "visao",
+      "drive": "ia",
+      "name": "Visão",
+      "description": "Prototype that detects obstacles at head and chest height and warns with sound, designed for a blind person. It uses YOLO26 and monocular depth estimation, stores no images, and states clearly that it does not replace a white cane.",
+      "status": "prototype",
+      "year": "2026",
+      "stack": [
+        "Python",
+        "YOLO26",
+        "Computer vision",
+        "Flutter"
+      ],
+      "href": "https://github.com/OPaiva-1721/visao",
+      "demo": "",
+      "featured": true,
+      "highlights": [
+        "Detects people and obstacles at head and chest height with YOLO26 and monocular depth estimation.",
+        "Stores no images: the decision is recorded in an ADR in the repository.",
+        "Python lab with uv, pytest and ruff; the Flutter app is the next phase.",
+        "AGPL-3.0 because of Ultralytics. It is not a certified device and does not replace a white cane."
+      ],
+      "showInCv": true
+    },
+    {
+      "id": "dwload",
+      "drive": "apps",
+      "name": "DWLoad",
+      "description": "Takes a video link from YouTube, Instagram, TikTok or X and returns MP4 or MP3. An ASP.NET Core API in Clean Architecture processes it with yt-dlp and ffmpeg in the background through Hangfire and streams progress over SSE.",
+      "status": "working",
+      "year": "2026",
+      "stack": [
+        "C#",
+        ".NET 10",
+        "Hangfire",
+        "PostgreSQL",
+        "TypeScript"
+      ],
+      "href": "https://github.com/OPaiva-1721/back-dwload",
+      "demo": "https://front-dwload.vercel.app",
+      "featured": true,
+      "highlights": [
+        "ASP.NET Core (.NET 10) API in Clean Architecture with MediatR.",
+        "Download and conversion with yt-dlp and ffmpeg in the background, using Hangfire on PostgreSQL.",
+        "Real-time progress over Server-Sent Events, rate limiting, and files that expire after one hour.",
+        "TypeScript front end deployed on Vercel."
+      ],
+      "showInCv": false
+    },
+    {
+      "id": "monster-high-recomp",
+      "drive": "recomp",
+      "name": "Monster High Recomp",
+      "description": "The same approach applied to Monster High: New Ghoul in School (PS3): the game's executable becomes native Windows code on Direct3D 12. Sources and tools only; everyone brings their own copy of the game.",
+      "status": "experimental",
+      "year": "2026",
+      "stack": [
+        "C++",
+        "Python",
+        "ps3recomp",
+        "Direct3D 12"
+      ],
+      "href": "https://github.com/OPaiva-1721/monster-high-recomp",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
+      "showInCv": false
+    },
+    {
+      "id": "claude-code-widget",
+      "drive": "ia",
+      "name": "Claude Code Widget",
+      "description": "An always-on-top Windows widget that lets you approve permissions, answer questions and see when Claude Code has finished, without switching windows. Hooks write a file queue that the widget reads. No external dependencies.",
+      "status": "working",
+      "year": "2026",
+      "stack": [
+        "PowerShell",
+        "WPF",
+        "Pester",
+        "GitHub Actions"
+      ],
+      "href": "https://github.com/OPaiva-1721/claude-code-widget",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
+      "showInCv": true
+    },
+    {
+      "id": "price-drop",
+      "drive": "ia",
+      "name": "PRICE DROP",
+      "description": "An automation for affiliate content on TikTok and Instagram, using an AI avatar, automatic image and video generation and a monetization funnel connected to WhatsApp.",
+      "status": "working",
+      "year": "2026",
+      "stack": [
+        "Node.js",
+        "Generative AI",
+        "Automation",
+        "WhatsApp API"
+      ],
+      "href": "https://github.com/OPaiva-1721/Instabot-v2",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
+      "showInCv": false
+    },
+    {
+      "id": "agrovision",
+      "drive": "ia",
+      "name": "AgroVision",
+      "description": "Camera monitoring with YOLO11 that logs people and vehicles to SQLite and serves a FastAPI dashboard with a chat where a local AI agent (Ollama with Llama 3) answers questions about the events.",
+      "status": "learning project",
+      "year": "2026",
+      "stack": [
+        "Python",
+        "YOLO11",
+        "FastAPI",
+        "Ollama",
+        "SQLite"
+      ],
+      "href": "https://github.com/OPaiva-1721/agrovision",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
+      "showInCv": false
+    },
+    {
+      "id": "orcamento-v2",
+      "drive": "apps",
+      "name": "Orçamento.V2",
+      "description": "Multi-tenant SaaS for managing quotes, in a pnpm and Turborepo monorepo. NestJS backend with DDD, Drizzle and PostgreSQL; each quote is generated as a PDF and emailed.",
+      "status": "working",
+      "year": "2026",
+      "stack": [
+        "NestJS",
+        "Drizzle ORM",
+        "PostgreSQL",
+        "React",
+        "Turborepo"
+      ],
+      "href": "https://github.com/OPaiva-1721/Orcamento.V2",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
+      "showInCv": true
+    },
+    {
+      "id": "create-gabryel",
+      "drive": "apps",
+      "name": "create-gabryel",
+      "description": "A CLI published on npm that scaffolds NestJS projects with DDD, React with Vite, or a Turborepo monorepo, with tests and linting already set up.",
+      "status": "published",
+      "year": "2026",
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "npm"
+      ],
+      "href": "https://github.com/OPaiva-1721/create-gabryel",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
+      "showInCv": false
+    },
+    {
+      "id": "banco-de-questoes",
+      "drive": "apps",
+      "name": "Banco de Questões Donaduzzi",
+      "description": "Exam system in Flutter and Firebase: a question bank, PDF test assembly and automatic grading with OCR and AI, with separate permissions for teachers and coordinators.",
+      "status": "working",
+      "year": "2025",
+      "stack": [
+        "Flutter",
+        "Firebase",
+        "ML Kit",
+        "Generative AI"
+      ],
+      "href": "https://github.com/OPaiva-1721/Banco-de-questoes-Donaduzzi",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
+      "showInCv": false
+    }
+  ],
+  "contact": {
+    "name": "Gabryel Paiva Neves",
+    "email": "gabryelpaiva123@gmail.com",
+    "github": "OPaiva-1721",
+    "whatsapp": "https://wa.me/5544998727549"
+  }
+}

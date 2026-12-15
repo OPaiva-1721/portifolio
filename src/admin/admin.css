@@ -452,3 +452,15 @@
 .admin-diff-gap {
   opacity: 0.4;
 }
+
+.admin-lang {
+  display: flex;
+  gap: 0.35rem;
+  margin-right: auto;
+}
+
+.admin-lang .is-active {
+  opacity: 1;
+  border-color: currentColor;
+  font-weight: 600;
+}

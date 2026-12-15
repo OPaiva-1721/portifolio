@@ -8,3 +8,6 @@ dist
 .impeccable/critique/
 !.impeccable/critique/ignore.md
 .superpowers
+
+# saídas locais de ferramentas
+.playwright-mcp

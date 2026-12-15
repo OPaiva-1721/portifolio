@@ -16,9 +16,22 @@ export const MAX_CONTENT_BYTES = 256 * 1024;
 
 const BIO_KEYS = ['tagline', 'text', 'stack', 'softSkills'];
 const EDUCATION_KEYS = ['id', 'degree', 'institution', 'period', 'description'];
-const COMMIT_KEYS = ['id', 'hash', 'tag', 'scope', 'roles'];
+const COMMIT_KEYS = ['id', 'hash', 'tag', 'scope', 'company', 'roles'];
 const ROLE_KEYS = ['date', 'role', 'additions', 'removals', 'stack'];
-const PROJECT_KEYS = ['id', 'drive', 'name', 'description', 'status', 'year', 'stack', 'href', 'showInCv'];
+const PROJECT_KEYS = [
+  'id',
+  'drive',
+  'name',
+  'description',
+  'status',
+  'year',
+  'stack',
+  'href',
+  'demo',
+  'featured',
+  'highlights',
+  'showInCv',
+];
 
 // Unidades da biblioteca de discos do site. A ordem aqui é a ordem das abas.
 export const DRIVES = [
@@ -112,6 +125,7 @@ function checkCommits(check, commits) {
     if (!check.shape(commit, path, COMMIT_KEYS)) return;
     check.text(commit.id, `${path}.id`);
     check.text(commit.scope, `${path}.scope`);
+    check.text(commit.company, `${path}.company`);
     if (typeof commit.hash !== 'string' || !HASH_PATTERN.test(commit.hash)) {
       check.fail(`${path}.hash`, 'deve ter 7 caracteres hexadecimais minúsculos');
     }
@@ -147,6 +161,13 @@ function checkProjects(check, projects) {
     if (check.text(project.href, `${path}.href`) && !project.href.startsWith('https://')) {
       check.fail(`${path}.href`, 'deve começar com https://');
     }
+    if (check.text(project.demo, `${path}.demo`, { allowEmpty: true }) && project.demo !== '' && !project.demo.startsWith('https://')) {
+      check.fail(`${path}.demo`, 'deve começar com https:// ou ficar vazio');
+    }
+    if (typeof project.featured !== 'boolean') {
+      check.fail(`${path}.featured`, 'deve ser verdadeiro ou falso');
+    }
+    check.textList(project.highlights, `${path}.highlights`);
     if (typeof project.showInCv !== 'boolean') {
       check.fail(`${path}.showInCv`, 'deve ser verdadeiro ou falso');
     }
@@ -206,7 +227,7 @@ export function emptyRole() {
 }
 
 export function emptyCommit() {
-  return { id: '', hash: randomCommitHash(), tag: null, scope: '', roles: [emptyRole()] };
+  return { id: '', hash: randomCommitHash(), tag: null, scope: '', company: '', roles: [emptyRole()] };
 }
 
 export function emptyProject() {
@@ -219,6 +240,9 @@ export function emptyProject() {
     year: '',
     stack: [],
     href: '',
+    demo: '',
+    featured: false,
+    highlights: [],
     showInCv: true,
   };
 }

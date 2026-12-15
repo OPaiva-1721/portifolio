@@ -1,0 +1,231 @@
+/* Currículo (/#cv): mesma tinta índigo e carimbo do site, pensado pra A4.
+   Na tela fica numa folha centralizada; na impressão, só a folha. */
+
+.cv {
+  --cv-ink: #12213d;
+  --cv-ink-2: #4b5a74;
+  --cv-line: #d9e0ea;
+  --cv-link: #1d4f91;
+  --s-seal: #c0392b;
+  --s-bg: #ffffff;
+
+  min-height: 100vh;
+  padding: 1.5rem 1rem 3rem;
+  background: #e9edf3;
+  color: var(--cv-ink);
+  font-family: 'Zen Kaku Gothic New', 'Segoe UI', sans-serif;
+}
+
+.cv-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 210mm;
+  margin: 0 auto 1rem;
+  font-size: 0.92rem;
+}
+
+.cv-bar-gap {
+  flex: 1;
+}
+
+.cv-bar a {
+  color: var(--cv-link);
+}
+
+.cv-bar button {
+  height: 2.2rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--cv-ink);
+  font: 500 0.88rem 'Zen Kaku Gothic New', sans-serif;
+  cursor: pointer;
+}
+
+.cv-bar .cv-print {
+  border-color: var(--cv-ink);
+  background: var(--cv-ink);
+  color: #ffffff;
+}
+
+.cv-bar a:focus-visible,
+.cv-bar button:focus-visible {
+  outline: 2px solid var(--cv-link);
+  outline-offset: 2px;
+}
+
+.cv-sheet {
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 16mm 15mm;
+  background: #ffffff;
+  box-shadow: 0 10px 30px -18px rgba(10, 25, 60, 0.5);
+  font-size: 9.6pt;
+  line-height: 1.5;
+}
+
+.cv-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding-bottom: 5mm;
+  border-bottom: 1.5px solid var(--cv-ink);
+}
+
+/* carimbo パイヴァ (Seal.jsx): grade 2x2, tinta falhando nas bordas como carimbo de verdade */
+.seal {
+  display: inline-block;
+  background: var(--s-bg);
+}
+
+.seal-ink {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 0.12em solid var(--s-seal);
+  border-radius: 0.14em;
+  color: var(--s-seal);
+  font-family: 'Yuji Boku', 'Shippori Mincho', serif;
+  line-height: 1;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") center / cover;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") center / cover;
+}
+
+.seal.cv-seal {
+  flex: none;
+  width: 3.4rem;
+  padding: 0.15rem;
+  font-size: 1.3rem;
+  transform: rotate(-4deg);
+}
+
+.cv h1 {
+  margin: 0;
+  font-family: 'Shippori Mincho', serif;
+  font-weight: 800;
+  font-size: 23pt;
+  line-height: 1.05;
+}
+
+.cv-role {
+  margin: 0.25rem 0 0.4rem;
+  color: var(--cv-ink-2);
+  font-size: 10.5pt;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 9pt;
+}
+
+.cv a {
+  color: var(--cv-link);
+  text-decoration: none;
+}
+
+.cv-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56mm;
+  gap: 8mm;
+  margin-top: 5mm;
+}
+
+.cv h2 {
+  margin: 0 0 2.2mm;
+  padding-bottom: 1mm;
+  border-bottom: 1px solid var(--cv-line);
+  font-family: 'Shippori Mincho', serif;
+  font-weight: 800;
+  font-size: 12pt;
+}
+
+.cv section + section {
+  margin-top: 5mm;
+}
+
+.cv p {
+  margin: 0;
+}
+
+.cv-item + .cv-item {
+  margin-top: 3mm;
+}
+
+.cv h3 {
+  margin: 0;
+  font-size: 10pt;
+  font-weight: 700;
+}
+
+.cv-at {
+  color: var(--cv-ink-2);
+  font-weight: 500;
+}
+
+.cv-when {
+  color: var(--cv-ink-2);
+  font-size: 8.6pt;
+}
+
+.cv-item ul {
+  margin: 1mm 0 0;
+  padding-left: 4mm;
+}
+
+.cv-item li::marker {
+  color: var(--s-seal);
+}
+
+.cv-plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-plain li + li {
+  margin-top: 0.8mm;
+}
+
+@media (max-width: 760px) {
+  .cv-sheet {
+    padding: 8mm 6mm;
+    min-height: 0;
+  }
+
+  .cv-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  .cv {
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .cv-bar {
+    display: none;
+  }
+
+  .cv-sheet {
+    box-shadow: none;
+  }
+
+  .cv-item {
+    break-inside: avoid;
+  }
+}

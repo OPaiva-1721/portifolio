@@ -1,28 +1,29 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { changedSections } from './diff.js';
 
-const STORAGE_KEY = 'portfolio-admin-draft';
+// rascunho separado por idioma (o do português mantém a chave antiga)
+const storageKey = (lang) => (lang === 'en' ? 'portfolio-admin-draft-en' : 'portfolio-admin-draft');
 
-function readStored() {
+function readStored(lang) {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(storageKey(lang));
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
   }
 }
 
-function writeStored(value) {
+function writeStored(lang, value) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+    window.localStorage.setItem(storageKey(lang), JSON.stringify(value));
   } catch {
     // Modo privado ou armazenamento cheio: o rascunho segue em memória.
   }
 }
 
-function clearStored() {
+function clearStored(lang) {
   try {
-    window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(storageKey(lang));
   } catch {
     // Nada a fazer.
   }
@@ -31,7 +32,7 @@ function clearStored() {
 // O rascunho guardado só é reaproveitado se corresponder ao mesmo sha que o
 // servidor acabou de devolver. Se o conteúdo mudou no repositório, o rascunho
 // antigo é descartado para não reescrever alterações que não estão à vista.
-export default function useDraft(server) {
+export default function useDraft(server, lang = 'pt') {
   const [draft, setDraft] = useState(null);
 
   useEffect(() => {
@@ -42,19 +43,19 @@ export default function useDraft(server) {
       setDraft(null);
       return;
     }
-    const stored = readStored();
+    const stored = readStored(lang);
     if (stored && stored.sha === server.sha) {
       setDraft(stored.content);
     } else {
-      clearStored();
+      clearStored(lang);
       setDraft(structuredClone(server.content));
     }
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [server]);
+  }, [server, lang]);
 
   useEffect(() => {
-    if (server && draft) writeStored({ sha: server.sha, content: draft });
-  }, [server, draft]);
+    if (server && draft) writeStored(lang, { sha: server.sha, content: draft });
+  }, [server, draft, lang]);
 
   const setSection = useCallback((key, value) => {
     setDraft((current) => ({ ...current, [key]: value }));
@@ -67,9 +68,9 @@ export default function useDraft(server) {
 
   const discard = useCallback(() => {
     if (!server) return;
-    clearStored();
+    clearStored(lang);
     setDraft(structuredClone(server.content));
-  }, [server]);
+  }, [server, lang]);
 
   return { draft, setSection, changed, discard };
 }

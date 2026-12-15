@@ -137,6 +137,7 @@ describe('itens novos', () => {
     const novo = emptyCommit();
     novo.id = 'empresa-nova';
     novo.scope = 'empresa-nova';
+    novo.company = 'Empresa Nova';
     const cargo = emptyRole();
     cargo.date = 'Jan de 2027 — o momento';
     cargo.role = 'Desenvolvedor';

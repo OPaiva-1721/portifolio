@@ -48,6 +48,7 @@
       "hash": "a1f3c9d",
       "tag": "Atual",
       "scope": "inside-sistemas",
+      "company": "Inside Sistemas",
       "roles": [
         {
           "date": "Jul de 2026 — atual · Toledo, Paraná",
@@ -88,6 +89,7 @@
       "hash": "e7b2001",
       "tag": null,
       "scope": "c.vale",
+      "company": "C.Vale",
       "roles": [
         {
           "date": "Set de 2024 — jan de 2026 · 1 ano 5 meses · Palotina, Paraná",
@@ -110,6 +112,7 @@
       "hash": "4d8f61a",
       "tag": null,
       "scope": "i.riedi",
+      "company": "I.Riedi",
       "roles": [
         {
           "date": "Mai de 2022 — abr de 2024 · 2 anos · Palotina, Paraná",
@@ -143,88 +146,15 @@
         "Direct3D 12"
       ],
       "href": "https://github.com/OPaiva-1721/naruto-storm-recomp",
+      "demo": "",
+      "featured": true,
+      "highlights": [
+        "Recompila o executável do jogo para C++ com ps3recomp e gera um binário nativo para Windows x64 com Direct3D 12.",
+        "Instalador 0.1.0 com verificação SHA-256 e SDK travado em sdk.lock.json, para o build sair igual em qualquer máquina.",
+        "Validado numa máquina: instalação limpa, execução, atualização e recarga de saves. Áudio, controle físico e campanha completa ainda pendentes.",
+        "Apliquei a mesma abordagem em Monster High: New Ghoul in School, outro jogo de PS3."
+      ],
       "showInCv": true
-    },
-    {
-      "id": "monster-high-recomp",
-      "drive": "recomp",
-      "name": "Monster High Recomp",
-      "description": "Mesma abordagem aplicada a Monster High: New Ghoul in School (PS3): o executável do jogo vira código nativo para Windows com Direct3D 12. Só fontes e ferramentas; cada um traz a própria cópia do jogo.",
-      "status": "experimental",
-      "year": "2026",
-      "stack": [
-        "C++",
-        "Python",
-        "ps3recomp",
-        "Direct3D 12"
-      ],
-      "href": "https://github.com/OPaiva-1721/monster-high-recomp",
-      "showInCv": false
-    },
-    {
-      "id": "visao",
-      "drive": "ia",
-      "name": "Visão",
-      "description": "Protótipo de detecção de obstáculos na altura da cabeça e do peito, com alerta sonoro, pensado para uma pessoa cega. Usa YOLO26 e estimativa de profundidade monocular, não guarda imagens e deixa claro que não substitui a bengala.",
-      "status": "protótipo",
-      "year": "2026",
-      "stack": [
-        "Python",
-        "YOLO26",
-        "Visão computacional",
-        "Flutter"
-      ],
-      "href": "https://github.com/OPaiva-1721/visao",
-      "showInCv": true
-    },
-    {
-      "id": "claude-code-widget",
-      "drive": "ia",
-      "name": "Claude Code Widget",
-      "description": "Widget para Windows que fica sempre no topo e deixa aprovar permissões, responder perguntas e ver quando o Claude Code terminou, sem trocar de janela. Hooks escrevem uma fila em arquivo que o widget lê. Sem dependências externas.",
-      "status": "funcional",
-      "year": "2026",
-      "stack": [
-        "PowerShell",
-        "WPF",
-        "Pester",
-        "GitHub Actions"
-      ],
-      "href": "https://github.com/OPaiva-1721/claude-code-widget",
-      "showInCv": true
-    },
-    {
-      "id": "price-drop",
-      "drive": "ia",
-      "name": "PRICE DROP",
-      "description": "Criei uma automação para produção de conteúdo afiliado voltada ao TikTok e Instagram, utilizando avatar de IA, geração automática de imagens e vídeos e um funil de monetização integrado ao WhatsApp.",
-      "status": "funcional",
-      "year": "2026",
-      "stack": [
-        "Node.js",
-        "IA Generativa",
-        "Automação",
-        "WhatsApp API"
-      ],
-      "href": "https://github.com/OPaiva-1721/Instabot-v2",
-      "showInCv": false
-    },
-    {
-      "id": "agrovision",
-      "drive": "ia",
-      "name": "AgroVision",
-      "description": "Monitoramento de câmera com YOLO11 que registra pessoas e veículos em SQLite e expõe um painel FastAPI com chat para um agente de IA local (Ollama com Llama 3) consultar os eventos.",
-      "status": "didático",
-      "year": "2026",
-      "stack": [
-        "Python",
-        "YOLO11",
-        "FastAPI",
-        "Ollama",
-        "SQLite"
-      ],
-      "href": "https://github.com/OPaiva-1721/agrovision",
-      "showInCv": false
     },
     {
       "id": "barberfoundation",
@@ -242,23 +172,39 @@
         "Fly.io"
       ],
       "href": "https://github.com/BarberFoundation",
+      "demo": "https://baber-plataform-web-seven.vercel.app",
+      "featured": true,
+      "highlights": [
+        "API NestJS 11 em DDD com sete contextos: identidade, catálogo, equipe, agenda, fidelidade, notificações e relatórios.",
+        "Multi-tenant de verdade: toda consulta filtra por tenant_id.",
+        "Lembretes de horário com eventos internos e filas BullMQ sobre Redis.",
+        "App Flutter do cliente com bloc, go_router e login por OTP ou Google, testado com bloc_test e mocktail.",
+        "545 commits entre a API, o painel e o app."
+      ],
       "showInCv": true
     },
     {
-      "id": "orcamento-v2",
-      "drive": "apps",
-      "name": "Orçamento.V2",
-      "description": "SaaS multi-tenant para gestão de orçamentos, em monorepo com pnpm e Turborepo. Backend NestJS em DDD com Drizzle e PostgreSQL; o orçamento sai em PDF e vai por e-mail.",
-      "status": "funcional",
+      "id": "visao",
+      "drive": "ia",
+      "name": "Visão",
+      "description": "Protótipo de detecção de obstáculos na altura da cabeça e do peito, com alerta sonoro, pensado para uma pessoa cega. Usa YOLO26 e estimativa de profundidade monocular, não guarda imagens e deixa claro que não substitui a bengala.",
+      "status": "protótipo",
       "year": "2026",
       "stack": [
-        "NestJS",
-        "Drizzle ORM",
-        "PostgreSQL",
-        "React",
-        "Turborepo"
+        "Python",
+        "YOLO26",
+        "Visão computacional",
+        "Flutter"
       ],
-      "href": "https://github.com/OPaiva-1721/Orcamento.V2",
+      "href": "https://github.com/OPaiva-1721/visao",
+      "demo": "",
+      "featured": true,
+      "highlights": [
+        "Detecta pessoas e obstáculos na altura da cabeça e do peito com YOLO26 e estimativa de profundidade monocular.",
+        "Não guarda imagens: a decisão está registrada num ADR do projeto.",
+        "Laboratório em Python com uv, pytest e ruff; o app Flutter é a próxima fase.",
+        "Licença AGPL-3.0 por causa do Ultralytics. Não é dispositivo certificado e não substitui a bengala."
+      ],
       "showInCv": true
     },
     {
@@ -276,7 +222,112 @@
         "TypeScript"
       ],
       "href": "https://github.com/OPaiva-1721/back-dwload",
+      "demo": "https://front-dwload.vercel.app",
+      "featured": true,
+      "highlights": [
+        "API ASP.NET Core (.NET 10) em Clean Architecture com MediatR.",
+        "Download e conversão com yt-dlp e ffmpeg em segundo plano, com Hangfire sobre PostgreSQL.",
+        "Progresso em tempo real por Server-Sent Events, rate limiting e arquivos que expiram em uma hora.",
+        "Front em TypeScript publicado na Vercel."
+      ],
       "showInCv": false
+    },
+    {
+      "id": "monster-high-recomp",
+      "drive": "recomp",
+      "name": "Monster High Recomp",
+      "description": "Mesma abordagem aplicada a Monster High: New Ghoul in School (PS3): o executável do jogo vira código nativo para Windows com Direct3D 12. Só fontes e ferramentas; cada um traz a própria cópia do jogo.",
+      "status": "experimental",
+      "year": "2026",
+      "stack": [
+        "C++",
+        "Python",
+        "ps3recomp",
+        "Direct3D 12"
+      ],
+      "href": "https://github.com/OPaiva-1721/monster-high-recomp",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
+      "showInCv": false
+    },
+    {
+      "id": "claude-code-widget",
+      "drive": "ia",
+      "name": "Claude Code Widget",
+      "description": "Widget para Windows que fica sempre no topo e deixa aprovar permissões, responder perguntas e ver quando o Claude Code terminou, sem trocar de janela. Hooks escrevem uma fila em arquivo que o widget lê. Sem dependências externas.",
+      "status": "funcional",
+      "year": "2026",
+      "stack": [
+        "PowerShell",
+        "WPF",
+        "Pester",
+        "GitHub Actions"
+      ],
+      "href": "https://github.com/OPaiva-1721/claude-code-widget",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
+      "showInCv": true
+    },
+    {
+      "id": "price-drop",
+      "drive": "ia",
+      "name": "PRICE DROP",
+      "description": "Criei uma automação para produção de conteúdo afiliado voltada ao TikTok e Instagram, utilizando avatar de IA, geração automática de imagens e vídeos e um funil de monetização integrado ao WhatsApp.",
+      "status": "funcional",
+      "year": "2026",
+      "stack": [
+        "Node.js",
+        "IA Generativa",
+        "Automação",
+        "WhatsApp API"
+      ],
+      "href": "https://github.com/OPaiva-1721/Instabot-v2",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
+      "showInCv": false
+    },
+    {
+      "id": "agrovision",
+      "drive": "ia",
+      "name": "AgroVision",
+      "description": "Monitoramento de câmera com YOLO11 que registra pessoas e veículos em SQLite e expõe um painel FastAPI com chat para um agente de IA local (Ollama com Llama 3) consultar os eventos.",
+      "status": "didático",
+      "year": "2026",
+      "stack": [
+        "Python",
+        "YOLO11",
+        "FastAPI",
+        "Ollama",
+        "SQLite"
+      ],
+      "href": "https://github.com/OPaiva-1721/agrovision",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
+      "showInCv": false
+    },
+    {
+      "id": "orcamento-v2",
+      "drive": "apps",
+      "name": "Orçamento.V2",
+      "description": "SaaS multi-tenant para gestão de orçamentos, em monorepo com pnpm e Turborepo. Backend NestJS em DDD com Drizzle e PostgreSQL; o orçamento sai em PDF e vai por e-mail.",
+      "status": "funcional",
+      "year": "2026",
+      "stack": [
+        "NestJS",
+        "Drizzle ORM",
+        "PostgreSQL",
+        "React",
+        "Turborepo"
+      ],
+      "href": "https://github.com/OPaiva-1721/Orcamento.V2",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
+      "showInCv": true
     },
     {
       "id": "create-gabryel",
@@ -291,6 +342,9 @@
         "npm"
       ],
       "href": "https://github.com/OPaiva-1721/create-gabryel",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
       "showInCv": false
     },
     {
@@ -307,6 +361,9 @@
         "IA Generativa"
       ],
       "href": "https://github.com/OPaiva-1721/Banco-de-questoes-Donaduzzi",
+      "demo": "",
+      "featured": false,
+      "highlights": [],
       "showInCv": false
     }
   ],
