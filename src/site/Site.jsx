@@ -1,9 +1,8 @@
 import { createContext, Fragment, useContext, useEffect, useRef } from 'react';
 import { contentByLang } from '../data/content.js';
 import ErrorBoundary from '../components/ErrorBoundary.jsx';
-import Diagram, { hasDiagram } from './Diagrams.jsx';
+import Scene from './Scene.jsx';
 import Sea from './Sea.jsx';
-import useDiagramBuild from './useDiagramBuild.js';
 import useRepoStats from './useRepoStats.js';
 import { relativeTime } from './repo.js';
 import { STRINGS } from './strings.js';
@@ -92,13 +91,6 @@ function RepoPulse({ href, lang }) {
   );
 }
 
-function ProjectMedia({ project, lang }) {
-  const shot = SHOTS[project.id];
-  if (shot) return <img className="shot" src={shot} alt="" loading="lazy" decoding="async" />;
-  if (hasDiagram(project.id)) return <Diagram id={project.id} lang={lang} />;
-  return null;
-}
-
 // Ao rolar, o que ainda está abaixo da tela entra subindo. Só esconde o que o
 // script marcou, então sem script (ou com menos movimento) tudo aparece normal.
 function useReveal(rootRef, lang) {
@@ -134,7 +126,6 @@ export default function Site() {
   const { education, certifications, commits, projects, contact } = contentByLang[lang];
   const rootRef = useRef(null);
   useReveal(rootRef, lang);
-  useDiagramBuild(rootRef, lang);
 
   useEffect(() => {
     document.title = t.title;
@@ -175,58 +166,45 @@ export default function Site() {
               </li>
             </ul>
           </div>
-          <span className="next" aria-hidden="true">
-            {t.hint}
-          </span>
         </header>
 
         <main>
           <ErrorBoundary>
             <section id="projetos" className="block wrap" aria-labelledby="h-proj">
               <Mist className="block-title" text={t.featured} id="h-proj" />
-              <p className="block-lede reveal" style={{ '--d': '150ms' }}>
-                {t.featuredLede}
-              </p>
-              {featured.map((project, i) => (
-                <Fragment key={project.id}>
-                  {i > 0 ? <WaveRule /> : null}
-                  <article className="case">
-                    <div className="case-media reveal">
-                      <ProjectMedia project={project} lang={lang} />
-                    </div>
-                    <div>
-                      <p className="case-meta reveal" style={{ '--d': '100ms' }}>
-                        <span>{t.drives[project.drive]}</span>
-                        <span>{project.year}</span>
-                        <span>{project.status}</span>
-                      </p>
-                      <h3 className="big-name reveal" style={{ '--d': '180ms' }}>
-                        {project.name}
-                      </h3>
-                      <p className="case-desc reveal" style={{ '--d': '260ms' }}>
-                        {project.description}
-                      </p>
-                      <div className="reveal" style={{ '--d': '340ms' }}>
+              {featured.map((project) => (
+                <article className="case" key={project.id}>
+                  <Scene id={project.id} />
+                  <div className="case-text reveal">
+                    <h3 className="case-name">{project.name}</h3>
+                    <p className="case-hook">{t.hooks[project.id] ?? project.description}</p>
+                    <p className="case-links">
+                      {project.demo ? <ExternalLink href={project.demo}>{t.demo}</ExternalLink> : null}
+                      <ExternalLink href={project.href}>{t.code}</ExternalLink>
+                    </p>
+                    <details className="how">
+                      <summary>{t.whatIDid}</summary>
+                      <div className="how-body">
+                        {SHOTS[project.id] ? (
+                          <img className="shot" src={SHOTS[project.id]} alt="" loading="lazy" decoding="async" />
+                        ) : null}
+                        {t.hooks[project.id] ? <p>{project.description}</p> : null}
                         {project.highlights.length > 0 ? (
-                          <>
-                            <h4 className="label">{t.whatIDid}</h4>
-                            <ul className="points">
-                              {project.highlights.map((line) => (
-                                <li key={line}>{line}</li>
-                              ))}
-                            </ul>
-                          </>
+                          <ul className="points">
+                            {project.highlights.map((line) => (
+                              <li key={line}>{line}</li>
+                            ))}
+                          </ul>
                         ) : null}
                         <p className="stack">{project.stack.join(', ')}</p>
                         <RepoPulse href={project.href} lang={lang} />
-                        <p className="case-links">
-                          <ExternalLink href={project.href}>{t.code}</ExternalLink>
-                          {project.demo ? <ExternalLink href={project.demo}>{t.demo}</ExternalLink> : null}
-                        </p>
                       </div>
-                    </div>
-                  </article>
-                </Fragment>
+                    </details>
+                    <p className="case-state">
+                      {project.year}, {project.status}
+                    </p>
+                  </div>
+                </article>
               ))}
 
               {others.length > 0 ? (

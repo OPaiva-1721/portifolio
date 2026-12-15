@@ -160,23 +160,6 @@ html:has(.site) body {
   font-weight: 700;
 }
 
-.site .next {
-  position: absolute;
-  left: 50%;
-  bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  color: var(--nevoa);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-}
-
-@media (max-width: 520px), (hover: none) {
-  .site .next {
-    display: none;
-  }
-}
-
 /* ---------- blocos ---------- */
 .site .block {
   padding-block: clamp(4rem, 12vh, 8rem) 0;
@@ -185,12 +168,6 @@ html:has(.site) body {
 .site .block-title {
   margin: 0 0 0.6rem;
   font: 400 clamp(2.6rem, 7vw, 5.2rem) / 1 var(--f-titulo);
-}
-
-.site .block-lede {
-  margin: 0 0 clamp(2.5rem, 6vh, 4rem);
-  max-width: 52ch;
-  color: var(--nevoa);
 }
 
 .site .wave-rule {
@@ -240,8 +217,6 @@ html:has(.site) body {
   overflow-wrap: anywhere;
 }
 
-/* projetos */
-.site .case,
 .site .job {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -250,41 +225,91 @@ html:has(.site) body {
   align-items: start;
 }
 
-.site .case-media {
-  position: sticky;
-  top: 2rem;
+/* projetos: uma cena por projeto (Scene.jsx), trocando de lado; o detalhe técnico abre no clique */
+.site .case {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  min-height: min(100svh, 820px);
+  padding-block: clamp(2rem, 6vh, 4rem);
 }
 
-.site .diagram,
-.site .shot {
+.site .case:nth-of-type(even) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.site .case:nth-of-type(even) .scene {
+  order: 1;
+}
+
+.site .scene {
   display: block;
   width: 100%;
-  height: auto;
-  border: 1px solid var(--linha);
-  border-radius: 4px;
-  background: rgba(10, 23, 48, 0.86);
+  max-width: min(660px, 84svh);
+  aspect-ratio: 1;
+  margin-inline: auto;
 }
 
-.site .case-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.2rem;
-  margin: 0 0 0.4rem;
-  color: var(--claro);
-  font-size: 0.9rem;
+.site .case-name {
+  margin: 0 0 1.1rem;
+  font: 700 clamp(2.1rem, 4vw, 3.3rem) / 1.1 var(--f-texto);
+  text-wrap: balance;
 }
 
-.site .case-desc {
-  margin: 0 0 1.3rem;
-  max-width: 60ch;
+.site .case-hook {
+  margin: 0 0 1.8rem;
+  max-width: 30ch;
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .site .case-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.6rem;
-  margin: 0;
+  margin: 0 0 1.4rem;
   font-weight: 700;
+}
+
+.site .how summary {
+  width: fit-content;
+  padding-block: 0.35rem;
+  color: var(--claro);
+  cursor: pointer;
+}
+
+.site .how summary:hover {
+  color: var(--espuma);
+}
+
+.site .how summary:focus-visible {
+  outline: 2px solid var(--claro);
+  outline-offset: 3px;
+}
+
+.site .how-body {
+  padding-top: 0.8rem;
+  color: var(--nevoa);
+  font-size: 0.96rem;
+}
+
+.site .how-body p:first-child {
+  margin-top: 0;
+}
+
+.site .shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.site .case-state {
+  margin: 0.6rem 0 0;
+  color: var(--nevoa);
+  font-size: 0.9rem;
 }
 
 .site .sub-title {
@@ -482,63 +507,25 @@ html:has(.site) body {
   text-underline-offset: 3px;
 }
 
-/* diagramas */
-.site .dg-node rect {
-  fill: rgba(10, 23, 48, 0.6);
-  stroke: rgba(142, 197, 234, 0.5);
-  stroke-width: 1.2;
-}
-
-.site .dg-strong rect {
-  fill: rgba(59, 123, 191, 0.22);
-  stroke: #f4f8fc;
-  stroke-width: 1.5;
-}
-
-.site .dg-label {
-  fill: #f4f8fc;
-  font: 700 14px var(--f-texto);
-}
-
-.site .dg-sub {
-  fill: #b9cde6;
-  font: 400 11.5px var(--f-texto);
-}
-
-.site .dg-chip rect {
-  fill: rgba(10, 23, 48, 0.8);
-  stroke: rgba(142, 197, 234, 0.4);
-}
-
-.site .dg-chip text {
-  fill: #e6eef9;
-  font: 400 11px var(--f-texto);
-}
-
-.site .dg-arrow {
-  fill: none;
-  stroke: #8ec5ea;
-  stroke-width: 1.4;
-}
-
-.site .dg-dashed {
-  stroke-dasharray: 4 4;
-}
-
-.site .dg-head {
-  fill: #8ec5ea;
-}
-
 @media (max-width: 860px) {
   .site .case,
+  .site .case:nth-of-type(even),
   .site .job,
   .site .edu {
     grid-template-columns: 1fr;
   }
 
-  .site .case-media {
-    position: static;
-    max-width: 520px;
+  .site .case {
+    min-height: 0;
+    gap: 0.5rem;
+  }
+
+  .site .case:nth-of-type(even) .scene {
+    order: 0;
+  }
+
+  .site .case-name {
+    font-size: clamp(1.5rem, 8.4vw, 2.4rem);
   }
 
   .site .more li {
@@ -650,20 +637,6 @@ html:has(.site) body {
 
   .site .wave-rule.will-reveal.is-in path {
     animation: site-draw-rule 1.6s cubic-bezier(0.65, 0, 0.35, 1) both;
-  }
-
-  /* diagrama dos projetos: monta peça por peça conforme a rolagem (useDiagramBuild.js) */
-  .site .diagram[data-build] > :not(defs) {
-    opacity: 0;
-    transform: translateY(8px);
-    transition:
-      opacity 0.5s ease-out,
-      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .site .diagram[data-build] > [data-on] {
-    opacity: 1;
-    transform: none;
   }
 
   /* a linha do tempo dos cargos desce junto */
