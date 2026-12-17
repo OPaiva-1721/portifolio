@@ -11,3 +11,6 @@ dist
 
 # saídas locais de ferramentas
 .playwright-mcp
+
+# Claude Code (local)
+.claude/
