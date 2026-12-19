@@ -56,6 +56,8 @@
           "additions": [
             "I designed and shipped software that automates business processes, integrating systems, APIs and databases to cut manual work, streamline workflows and raise operational efficiency.",
             "I applied AI to practical business problems, such as automatically turning video content into quizzes and assessments, which sharply reduced manual work.",
+            "I designed and built from scratch an MCP server that exposed most of the platform's API to AI agents. Queries, analysis and reports for company leadership started to run through agents.",
+            "I added safety controls: changes required a confirmation text and the user's password, every action was logged (who did what), and the most destructive actions stayed in the web interface only.",
             "I integrated and evolved existing systems, connecting different technologies and structuring solutions that make processes more scalable, reliable and efficient."
           ],
           "removals": [],
@@ -65,7 +67,8 @@
             "SQL Server",
             "Python",
             "TTS",
-            "Node.js"
+            "Node.js",
+            "MCP"
           ]
         },
         {
