@@ -25,7 +25,7 @@ describe('conteúdo do portfólio', () => {
   it('mantém a experiência', () => {
     expect(commits.map((c) => c.id)).toEqual(['inside-sistemas', 'c.vale', 'Iriedi']);
     expect(commits.map((c) => c.hash)).toEqual(['a1f3c9d', 'e7b2001', '4d8f61a']);
-    expect(commits[0].tag).toBe('Atual');
+    expect(commits[0].tag).toBeNull(); // saiu da Inside em dez/2026, sem emprego atual marcado
     expect(commits[0].roles).toHaveLength(2);
     expect(commits[0].roles[0].stack).toContain('n8n');
     expect(commits.flatMap((c) => c.roles.flatMap((r) => r.additions)).join(' ')).not.toContain('- sos');

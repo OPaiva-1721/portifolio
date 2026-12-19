@@ -46,17 +46,17 @@
     {
       "id": "inside-sistemas",
       "hash": "a1f3c9d",
-      "tag": "Atual",
+      "tag": null,
       "scope": "inside-sistemas",
       "company": "Inside Sistemas",
       "roles": [
         {
-          "date": "Jul de 2026 — atual · Toledo, Paraná",
+          "date": "Jul de 2026 — dez de 2026 · 6 meses · Toledo, Paraná",
           "role": "Analista de Conteúdo e Automações",
           "additions": [
-            "Desenvolvo e implemento soluções de software voltadas à automação de processos, integrando sistemas, APIs e bancos de dados para reduzir atividades manuais, otimizar fluxos e aumentar a eficiência operacional.",
-            "Aplico Inteligência Artificial na criação de soluções práticas para o negócio. Como a transformação automática de conteúdos de vídeo em questionários e avaliações, reduzindo significativamente a intervenção manual.",
-            "Atuo na integração e evolução de sistemas existentes, conectando diferentes tecnologias e estruturando soluções que tornam processos mais escaláveis, confiáveis e eficientes."
+            "Desenvolvi e implementei soluções de software voltadas à automação de processos, integrando sistemas, APIs e bancos de dados para reduzir atividades manuais, otimizar fluxos e aumentar a eficiência operacional.",
+            "Apliquei Inteligência Artificial na criação de soluções práticas para o negócio. Como a transformação automática de conteúdos de vídeo em questionários e avaliações, reduzindo significativamente a intervenção manual.",
+            "Atuei na integração e evolução de sistemas existentes, conectando diferentes tecnologias e estruturando soluções que tornam processos mais escaláveis, confiáveis e eficientes."
           ],
           "removals": [],
           "stack": [

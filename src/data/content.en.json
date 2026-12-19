@@ -1,7 +1,7 @@
 {
   "bio": {
     "tagline": "Software developer focused on automation. I turn manual processes into workflows that run on their own.",
-    "text": "I study Software Engineering at Biopark and build automations for a living. I'm dedicated, proactive and driven by hard problems. I have experience in automation, technical support, software development and content creation. I'm largely self-taught, I work well in a team, and I lean on logical reasoning to design solutions and streamline processes.",
+    "text": "I study Software Engineering at Biopark and build automations. I'm dedicated, proactive and driven by hard problems. I have experience in automation, technical support, software development and content creation. I'm largely self-taught, I work well in a team, and I lean on logical reasoning to design solutions and streamline processes.",
     "stack": [
       "TypeScript",
       "React",
@@ -46,17 +46,17 @@
     {
       "id": "inside-sistemas",
       "hash": "a1f3c9d",
-      "tag": "Current",
+      "tag": null,
       "scope": "inside-sistemas",
       "company": "Inside Sistemas",
       "roles": [
         {
-          "date": "Jul 2026 to present · Toledo, Paraná",
+          "date": "Jul 2026 to Dec 2026 · 6 months · Toledo, Paraná",
           "role": "Content and Automation Analyst",
           "additions": [
-            "I design and ship software that automates business processes, integrating systems, APIs and databases to cut manual work, streamline workflows and raise operational efficiency.",
-            "I apply AI to practical business problems, such as automatically turning video content into quizzes and assessments, which sharply reduced manual work.",
-            "I integrate and evolve existing systems, connecting different technologies and structuring solutions that make processes more scalable, reliable and efficient."
+            "I designed and shipped software that automates business processes, integrating systems, APIs and databases to cut manual work, streamline workflows and raise operational efficiency.",
+            "I applied AI to practical business problems, such as automatically turning video content into quizzes and assessments, which sharply reduced manual work.",
+            "I integrated and evolved existing systems, connecting different technologies and structuring solutions that make processes more scalable, reliable and efficient."
           ],
           "removals": [],
           "stack": [

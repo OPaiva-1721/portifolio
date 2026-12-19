@@ -4,7 +4,7 @@ export const STRINGS = {
   pt: {
     title: 'Gabryel Paiva Neves, desenvolvedor de software',
     lede:
-      'Desenvolvedor de software em Toledo, Paraná. Automação e IA na Inside Sistemas; por conta própria, recompilo jogos de PlayStation 3 pra rodarem nativos no PC.',
+      'Desenvolvedor de software em Toledo, Paraná. Trabalho com automação e IA; por conta própria, recompilo jogos de PlayStation 3 pra rodarem nativos no PC.',
     links: { github: 'GitHub', linkedin: 'LinkedIn', whatsapp: 'WhatsApp', blog: 'Blog', cv: 'Currículo' },
     switchLang: 'English',
     seal: 'Carimbo com o sobrenome Paiva escrito em katakana',
@@ -37,7 +37,7 @@ export const STRINGS = {
   en: {
     title: 'Gabryel Paiva Neves, software developer',
     lede:
-      'Software developer in Toledo, Brazil. Automation and AI at Inside Sistemas; on my own time, I recompile PlayStation 3 games to run natively on PC.',
+      'Software developer in Toledo, Brazil. I work with automation and AI; on my own time, I recompile PlayStation 3 games to run natively on PC.',
     links: { github: 'GitHub', linkedin: 'LinkedIn', whatsapp: 'WhatsApp', blog: 'Blog', cv: 'Résumé' },
     switchLang: 'Português',
     seal: 'Seal with the surname Paiva written in katakana',
